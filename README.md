@@ -39,12 +39,30 @@ Full policy: [DESIGN.md §5](DESIGN.md#5-eligibility-and-ineligible-learner-poli
 - **Node.js 22 or later.** `npm test` passes a glob to `node --test`, which needs Node 21+.
   Developed and tested on Node 24.15.0.
 - npm (bundled with Node).
+- Git, only to clone the repository. Downloading the ZIP from GitHub also works.
+
+**No other software or libraries need to be installed.**
+
+## Built with
+
+- JavaScript (ES modules) on Node.js. There are **no third-party packages**: `package.json` declares no
+  `dependencies` or `devDependencies`.
+- Only Node.js built-in modules are used:
+
+  | Module | Used for |
+  |---|---|
+  | `node:test` | Test runner |
+  | `node:assert/strict` | Test assertions |
+  | `node:fs/promises`, `node:os`, `node:path`, `node:url` | Only in `scripts/mutation-test.js`, to build mutants in a temporary folder |
+
+  The service code in `src/` imports nothing outside the project.
 
 ## Setup
 
 ```sh
+git clone https://github.com/shameemsyed-sudo/course-waitlist-service.git
 cd course-waitlist-service
-npm install   # no dependencies to download; this only validates package.json
+npm install   # optional: there are no dependencies, so this downloads nothing
 ```
 
 ## Run
